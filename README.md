@@ -1,120 +1,106 @@
-# Folio
+<a name="top"></a>
 
-A self-hosted personal knowledge wiki with a writing-first aesthetic. Sign in with Google, organise notes into nested colour-coded folders, tag and search across everything, and write in a rich block editor — all running as a small Docker stack you host yourself.
+<div align="center">
 
-## Features
+<img src="assets/header.svg" alt="Folio: a writing-first wiki you host yourself" width="100%" />
 
-- **Rich block editor** (BlockNote) — slash commands, formatting toolbar, headings, callouts, code blocks, checklists, tables, and image embeds, with debounced autosave.
-- **Folders** — nested/multi-level, colour-coded, with descriptions; favourite the ones you use most.
-- **Tags** — tag notes and browse a tag-filtered view.
-- **Full-text search** — Postgres-powered with prefix matching (typing `dist` matches `distributed`) and highlighted results, with folder facets.
-- **Favourites** — favourite posts and folders; both surface in the sidebar.
-- **Theming** — light/dark themes, four accent colours, and a swappable editor font; preferences persist per user (server-side).
-- **Google sign-in** — OAuth 2.0, with an optional email allowlist.
-- **Self-hosted** — one `docker compose up` brings up the whole stack; you put your own reverse proxy / Cloudflare tunnel in front.
+<a href="docs/self-hosting.md"><img src="https://img.shields.io/badge/Docker_Compose-self--hosted-c98a2b?style=for-the-badge" alt="Self-hosted with Docker Compose" /></a>
+<a href="web/package.json"><img src="https://img.shields.io/badge/React-19-c9636f?style=for-the-badge" alt="React 19" /></a>
+<a href="api/package.json"><img src="https://img.shields.io/badge/Fastify-5-4484c4?style=for-the-badge" alt="Fastify 5" /></a>
+<a href="docker-compose.yml"><img src="https://img.shields.io/badge/PostgreSQL-16-2f9483?style=for-the-badge" alt="PostgreSQL 16" /></a>
 
-## Tech stack
+**A quiet place for your notes, on your own server: write in blocks, sort into folders, find it again in a moment.**
 
-| Layer | Technology |
-|---|---|
-| Frontend | React 19 + TypeScript, Vite, React Router, TanStack Query, BlockNote |
-| Backend | Node + TypeScript, Fastify, Drizzle ORM |
-| Database | PostgreSQL (full-text search via `tsvector`/GIN) |
-| Cache | Redis (sessions, hot-read & search cache, rate limiting) |
-| Serving | nginx (serves the SPA, proxies `/api`) |
+**Guides:** [Host it yourself](docs/self-hosting.md) · [Development](docs/development.md)
 
-## Architecture
+</div>
 
-Four containers on a private Docker network:
+<br />
 
-| Service | Role |
-|---|---|
-| **web** | nginx — serves the built SPA and proxies `/api/` → `api`. The only service that publishes a host port. |
-| **api** | Fastify REST API; runs DB migrations on boot. |
-| **db** | PostgreSQL — notes, folders, tags, users, prefs. |
-| **redis** | Sessions, caching, rate-limit counters. |
+<div align="center">
+  <a href="#-write"><img src="assets/card-write.svg" width="32%" alt="Write: a block editor that saves while you write" /></a>
+  <a href="#-organise"><img src="assets/card-organise.svg" width="32%" alt="Organise: folders inside folders, tags and favourites" /></a>
+  <a href="#-find"><img src="assets/card-find.svg" width="32%" alt="Find: full-text search from the start of a word" /></a>
+</div>
 
-Only `web` is published to the host (configurable via `WEB_PORT`); `api`, `db`, and `redis` are reachable only on the internal network, so the stack coexists cleanly with other projects on the same server. Point your own reverse proxy or Cloudflare tunnel at `localhost:${WEB_PORT}` for public access.
+<br />
 
-## Prerequisites
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/editor-dark.png" />
+  <img src="assets/editor-light.png" width="100%" alt="A note open in Folio, with favourites and tags in the sidebar" />
+</picture>
+</p>
 
-- Docker + Docker Compose v2
-- A **Google OAuth 2.0** client ID and secret ([Google Cloud Console](https://console.cloud.google.com/apis/credentials))
-  - Authorised redirect URI: `<PUBLIC_BASE_URL>/api/auth/google/callback`
-    (e.g. `http://localhost:8080/api/auth/google/callback` locally, or `https://your-domain/api/auth/google/callback` behind a proxy)
+<img src="assets/divider.svg" width="100%" alt="" />
 
-## Setup
+## 🚀 Get started
+
+<img src="assets/flow-start.svg" width="100%" alt="Clone → Google client → Settings → Start → Write" />
+
+```bash
+git clone https://github.com/daniel-vuky/my-wiki-v3.git folio && cd folio
+```
 
 ```bash
 cp .env.example .env
 ```
 
-Fill in `.env`:
-
-| Variable | Notes |
-|---|---|
-| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | Postgres credentials (also referenced by `DATABASE_URL`) |
-| `DATABASE_URL` | `postgres://<user>:<password>@db:5432/<db>` |
-| `REDIS_URL` | `redis://redis:6379` (default works) |
-| `WEB_PORT` | Host port the app is published on (default `8080`); change to avoid clashes |
-| `API_PORT` | Internal api port (default `3000`); not published to the host |
-| `SESSION_SECRET` | Random string, ≥ 32 bytes |
-| `PUBLIC_BASE_URL` | Origin the app is served from — `http://localhost:<WEB_PORT>` locally, or your public `https://` domain |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | From Google Cloud Console (must be set — the api validates required env on boot) |
-| `ALLOWED_EMAILS` | Optional comma-separated allowlist; empty = any Google account |
-
-## Run
+Fill in `.env`; **[the guide](docs/self-hosting.md#install)** shows how to get the Google client. Then:
 
 ```bash
 docker compose up -d --build
 ```
 
-The app is served at `http://localhost:${WEB_PORT}` (default <http://localhost:8080>). Migrations run automatically on api startup. There is **no sample data** — a fresh deploy starts empty, and a new account begins with no folders or notes.
+Folio is now at <http://localhost:8080>.
 
-### Local development (hot reload)
+<img src="assets/divider.svg" width="100%" alt="" />
 
-The compose stack runs everything; for frontend hot-reload, use the Vite dev server (it proxies `/api` to the running api):
+## 📝 Write
 
-```bash
-cd web && npm run dev
-```
+Type `/` for headings, lists, checklists, tables, code and images from a link. There is no save button: Folio saves when you pause. Pick a dark or light theme, one of four accent colours, and a serif or sans font for the editor. Your choice follows your account.
 
-## Backups
+## 📁 Organise
 
-`db` data lives in the `pgdata` Docker volume. Create a timestamped, gzip-compressed dump (keeps the last 14):
+Folders have a colour and a description, and can hold other folders. Tags connect notes across folders. Star a note or a folder to keep it in the sidebar.
 
-```bash
-./scripts/backup.sh        # writes to ./backups/folio-<timestamp>.sql.gz
-```
+## 🔎 Find
 
-Restore:
+Results appear as you type, from the start of a word: `dist` finds *distributed*. Titles count more than tags, and tags more than text. Matches are highlighted, and you can narrow them down to one folder.
 
-```bash
-gunzip -c backups/<file>.sql.gz | docker compose exec -T db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"
-```
+Search is made for English. Words with accents, as in Vietnamese, are often not found.
 
-## Project structure
+<img src="assets/divider.svg" width="100%" alt="" />
 
-```
-folio/
-├─ docker-compose.yml      # web, api, db, redis
-├─ .env.example            # configuration template
-├─ scripts/backup.sh       # pg_dump backup helper
-├─ api/                    # Fastify + Drizzle backend
-│  ├─ src/                 # routes, services, auth, db schema, cache
-│  └─ drizzle/             # SQL migrations
-└─ web/                    # React + Vite frontend
-   ├─ src/                 # screens, components, editor, state, api client
-   └─ nginx.conf.template  # SPA serving + /api proxy (API_PORT templated at start)
-```
+## 🧱 What runs on your server
 
-## Tests
+<img src="assets/stack.svg" width="100%" alt="Browser or proxy → web on WEB_PORT → api → PostgreSQL and Redis, on a private Docker network" />
 
-```bash
-cd api && npm test     # Fastify/Drizzle unit tests (Vitest)
-cd web && npm test     # React unit tests (Vitest)
-```
+| Container | Built with | Does |
+|---|---|---|
+| **web** | React, BlockNote, nginx | Serves the app and passes `/api` on |
+| **api** | Fastify, Drizzle | Signs people in, and stores and searches notes |
+| **db** | PostgreSQL | Keeps notes, folders, tags and accounts |
+| **redis** | Redis | Keeps sessions, a short cache and request limits |
 
-## License
+## 🔒 Safety
 
-Private project.
+- **Choose who gets in.** Set `ALLOWED_EMAILS`. While it is empty, anyone with a Google account can sign in.
+- **Notes are private.** Each account sees only its own. The Share button does nothing yet.
+- **One open port.** Put a proxy or tunnel with HTTPS in front of it before you open it to the internet.
+- **Make backups.** [One command](docs/self-hosting.md#back-up) writes the database to a file. Nothing runs it for you.
+- **Google is involved.** It handles the sign-in, and the app loads its fonts from Google Fonts.
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+## 🤝 Support
+
+Report bugs and ideas in [Issues](https://github.com/daniel-vuky/my-wiki-v3/issues). Issues are public, so leave out secrets and private notes. To change the code, start with the [development guide](docs/development.md).
+
+This repository has no licence yet, so all rights are reserved.
+
+<div align="center">
+
+[⬆ Back to top](#top)
+
+</div>

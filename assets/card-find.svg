@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="190" viewBox="0 0 380 190" role="img">
+<title>Find: Type the start of a word and see it highlighted.</title>
+<style>
+.bg{fill:#ffffff}.edge{stroke:#e7e3db}.ink{fill:#1d1c19}.soft{fill:#6a6862}.rail{stroke:#e7e3db}.rule{stroke:#1d1c19;opacity:.06}
+@media (prefers-color-scheme: dark){.bg{fill:#111317}.edge{stroke:#343943}.ink{fill:#e9eaee}.soft{fill:#a3a7b2}.rail{stroke:#343943}.rule{stroke:#e9eaee;opacity:.06}}
+.run{stroke-dasharray:6 14;animation:run 1.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect class="bg edge" x="1" y="1" width="378" height="188" rx="16" stroke-width="1.5"/><path d="M17 2H363" stroke="#4484c4" stroke-width="4" stroke-linecap="round"/><text x="28" y="58" class="ink" font-family="Newsreader,'Iowan Old Style',Charter,Georgia,'Times New Roman',serif" font-size="28" font-weight="600" text-anchor="start" >Find</text><text x="28" y="90" class="soft" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" >Type the start of a word and</text><text x="28" y="114" class="soft" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" >see it highlighted.</text><rect x="28" y="142" width="151.2" height="26" rx="13" fill="#4484c4" opacity=".14"/><text x="103.6" y="160" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#4484c4">full-text search</text>
+</svg>
