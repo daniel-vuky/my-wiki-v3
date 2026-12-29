@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="12" viewBox="0 0 1200 12" role="img">
+<title></title>
+<style>
+.bg{fill:#ffffff}.edge{stroke:#e7e3db}.ink{fill:#1d1c19}.soft{fill:#6a6862}.rail{stroke:#e7e3db}.rule{stroke:#1d1c19;opacity:.06}
+@media (prefers-color-scheme: dark){.bg{fill:#111317}.edge{stroke:#343943}.ink{fill:#e9eaee}.soft{fill:#a3a7b2}.rail{stroke:#343943}.rule{stroke:#e9eaee;opacity:.06}}
+.run{stroke-dasharray:6 14;animation:run 1.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="480" x2="720" y1="0" y2="0"><stop offset="0" stop-color="#c98a2b"/><stop offset=".5" stop-color="#c9636f"/><stop offset="1" stop-color="#4484c4"/></linearGradient></defs><path class="rail" d="M0 6H1200" stroke-width="1.5"/><path d="M480 6H720" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+</svg>
